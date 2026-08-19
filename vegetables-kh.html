@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Vegetables | Fresh Market</title>
+    <link rel="icon" href="/Pic/pka.png">
+    <link rel="stylesheet" href="style.css">
+    
+</head>
+<script>
+
+let cart = JSON.parse(localStorage.getItem("cart")) || [];
+
+
+// ===============================
+// ADD ITEM TO CART
+// ===============================
+
+function buyItem(name, price) {
+
+    let existingItem = cart.find(item => item.name === name);
+
+    if (existingItem) {
+
+        existingItem.quantity++;
+
+    } else {
+
+        cart.push({
+            name: name,
+            price: price,
+            quantity: 1
+        });
+
+    }
+
+    saveCart();
+
+    alert(name + " added to cart! 🛒");
+}
+
+
+// ===============================
+// SAVE CART
+// ===============================
+
+function saveCart() {
+
+    localStorage.setItem("cart", JSON.stringify(cart));
+
+    updateCartCount();
+}
+
+
+// ===============================
+// CART COUNT
+// ===============================
+
+function updateCartCount() {
+
+    let count = cart.reduce(
+        (total, item) => total + item.quantity,
+        0
+    );
+
+    let cartCount = document.getElementById("cart-count");
+
+    if (cartCount) {
+        cartCount.textContent = count;
+    }
+}
+
+
+// Run when page loads
+updateCartCount();
+
+</script>
+<body>
+
+    <header>
+        <div class="logo">🥬 Ninoy Fresh Market</div>
+        <nav>
+            <a href="index-kh.html">ទំព័រដើម</a>
+            <a href="vegetables-kh.html">បន្លែ</a>
+            <a href="fruits-kh.html">ផ្លែឈើ</a>
+            <a href="meat-kh.html">សាច់</a>
+            <a href="contact-kh.html">ទំនាក់ទំនង</a>
+            <a href="index.html">អង់គ្លេស</a>
+            <a href="cart-kh.html" class="cart-link">
+         កន្ដ្រក <span id="cart-count">0</span>
+    </a>
+           
+        </nav>
+    </header>
+
+    
+    <section style="padding:50px 8%; text-align:center; background:#e8f5e9;">
+        <h1 style="color:#2e7d32; font-size:42px;">បន្លែស្រស់ៗ</h1>
+        <p>ល្អចំពោះសុខភាព • ស្រស់ • ធម្មជាតិ</p>
+    </section>
+
+    <section class="products">
+
+        <div class="cards">
+
+            <div class="card">
+                <img src="Pic/Carrot.jpg" alt="Carrot">
+                <h3>ការ៉ុត</h3>
+                <h4>$2.00 / kg</h4>
+                <button onclick="buyItem('ការ៉ុត', 2.00)">ទិញ</button>
+            </div>
+
+            <div class="card">
+                <img src="Pic/Tomato.jpg" alt="Tomato">
+                <h3>ប៉េងប៉ោះ</h3>
+                <h4>$1.80 / kg</h4>
+                <button onclick="buyItem('ប៉េងប៉ោះ', 1.80)">ទិញ</button>
+            </div>
+
+            <div class="card">
+                <img src="Pic/Broccoli.jpg" alt="Broccoli">
+                <h3>ផ្កាខាត់ណាខៀវ</h3>
+                <h4>$3.20 / kg</h4>
+                <button onclick="buyItem('ផ្កាខាត់ណាខៀវ', 3.20)">ទិញ</button>
+            </div>
+
+            <div class="card">
+                <img src="pic/Cabbage.jpg" alt="Cabbage">
+                <h3>ស្ពៃក្តោប</h3>
+                <h4>$1.60 / kg</h4>
+                <button onclick="buyItem('ស្ពៃក្តោប', 1.60)">ទិញ</button>
+            </div>
+
+            <div class="card">
+                <img src="pic/Potato.jpg" alt="Potato">
+                <h3>ដំឡូងបារាំង</h3>
+                <h4>$1.40 / kg</h4>
+                <button onclick="buyItem('ដំឡូងបារាំង', 1.40)">ទិញ</button>
+            </div>
+
+            <div class="card">
+                <img src="Pic/Onion.jpg" alt="Onion">
+                <h3>ខ្ទឹមបារាំង</h3>
+                <h4>$1.90 / kg</h4>
+                <button onclick="buyItem('ខ្ទឹមបារាំង', 1.90)">ទិញ</button>
+            </div>
+
+            <div class="card">
+                <img src="Pic/Spinach.jpg" alt="Spinach">
+                <h3>ស្ពៃខ្មៅ</h3>
+                <h4>$2.50 / bunch</h4>
+                <button onclick="buyItem('ស្ពៃខ្មៅ', 2.50)">ទិញ</button>
+            </div>
+
+            <div class="card">
+                <img src="Pic/Bell Pepper.jpg" alt="Bell Pepper">
+                <h3>ម្ទេសប្លោក</h3>
+                <h4>$3.00 / kg</h4>
+                <button onclick="buyItem('ម្ទេសប្លោក', 3.00)">ទិញ</button>
+            </div>
+
+            <div class="card">
+                <img src="Pic/Cucumber.jpg" alt="Cucumber">
+                <h3>ត្រសក់</h3>
+                <h4>$1.70 / kg</h4>
+                <button onclick="buyItem('ត្រសក់', 1.70)">ទិញ</button>
+            </div>
+
+            <div class="card">
+                <img src="Pic/Eggplant.jpg" alt="Eggplant">
+                <h3>ត្រប់វែង</h3>
+                <h4>$2.20 / kg</h4>
+                <button onclick="buyItem('ត្រប់វែង', 2.20)">ទិញ</button>
+            </div>
+
+            <div class="card">
+                <img src="Pic/Pumpkin.jpg" alt="Pumpkin">
+                <h3>ល្ពៅ</h3>
+                <h4>$1.80 / kg</h4>
+                <button onclick="buyItem('ល្ពៅ', 1.80)">ទិញ</button>
+            </div>
+
+            <div class="card">
+                <img src="Pic/Lettuce.jpg" alt="Lettuce">
+                <h3>សាឡាដ</h3>
+                <h4>$2.10 / head</h4>
+                <button onclick="buyItem('សាឡាដ', 2.10)">ទិញ</button>
+            </div>
+
+        </div>
+
+    </section>
+
+   
+    <footer>
+        <h3>Fresh Market</h3>
+        <p>Email: freshmarket@gmail.com</p>
+        <p>Phone: +855 12 345 678</p>
+        <p>© 2026 Fresh Market. All Rights Reserved.</p>
+    </footer>
+
+</body>
+</html>

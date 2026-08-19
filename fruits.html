@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fruits | Fresh Market</title>
+    <link rel="icon" href="/Pic/pka.png">
+    <link rel="stylesheet" href="style.css">
+</head>
+<script>
+
+let cart = JSON.parse(localStorage.getItem("cart")) || [];
+
+
+// ===============================
+// ADD ITEM TO CART
+// ===============================
+
+function buyItem(name, price) {
+
+    let existingItem = cart.find(item => item.name === name);
+
+    if (existingItem) {
+
+        existingItem.quantity++;
+
+    } else {
+
+        cart.push({
+            name: name,
+            price: price,
+            quantity: 1
+        });
+
+    }
+
+    saveCart();
+
+    alert(name + " added to cart! 🛒");
+}
+
+
+// ===============================
+// SAVE CART
+// ===============================
+
+function saveCart() {
+
+    localStorage.setItem("cart", JSON.stringify(cart));
+
+    updateCartCount();
+}
+
+
+// ===============================
+// CART COUNT
+// ===============================
+
+function updateCartCount() {
+
+    let count = cart.reduce(
+        (total, item) => total + item.quantity,
+        0
+    );
+
+    let cartCount = document.getElementById("cart-count");
+
+    if (cartCount) {
+        cartCount.textContent = count;
+    }
+}
+
+
+// Run when page loads
+updateCartCount();
+
+</script>
+<body>
+
+    <header>
+        <div class="logo">🍎 Ninoy Fresh Market</div>
+
+       <nav>
+    <a href="index.html">Home</a>
+    <a href="vegetables.html">Vegetables</a>
+    <a href="fruits.html">Fruits</a>
+    <a href="meat.html">Meat</a>
+    <a href="contact.html">Contact Us</a>
+    <a href="index-kh.html">KH</a>
+
+    <a href="cart.html" class="cart-link">
+         Cart <span id="cart-count">0</span>
+    </a>
+</nav>
+    </header>
+
+    <section style="padding:50px 8%; text-align:center; background:#fff3e0;">
+        <h1 style="color:#e65100; font-size:42px;">Fresh Fruits</h1>
+        <p>Sweet • Fresh • Healthy</p>
+    </section>
+
+    <section class="products">
+
+        <div class="cards">
+
+            <div class="card">
+                <img src="Pic/Apple.jpg" alt="Apple">
+                <h3>Apple</h3>
+                <h4>$2.50 / kg</h4>
+                <button onclick="buyItem('Apple', 2.50)">Buy Now</button>
+            </div>
+
+            <div class="card">
+                <img src="Pic/banana.jpg" alt="Banana">
+                <h3>Banana</h3>
+                <h4>$1.50 / dozen</h4>
+                <button onclick="buyItem('Banana', 1.50)">Buy Now</button>
+            </div>
+
+            <div class="card">
+                <img src="Pic/orange.jpg" alt="Orange">
+                <h3>Orange</h3>
+                <h4>$2.20 / kg</h4>
+                <button onclick="buyItem('Orange', 2.20)">Buy Now</button>
+            </div>
+
+            <div class="card">
+                <img src="Pic/pineapple.jpg" alt="Pineapple">
+                <h3>Pineapple</h3>
+                <h4>$3.00 each</h4>
+                <button onclick="buyItem('Pineapple', 3.00)">Buy Now</button>
+            </div>
+
+            <div class="card">
+                <img src="Pic/strawberry.jpg" alt="Strawberry">
+                <h3>Strawberry</h3>
+                <h4>$4.50 / box</h4>
+                <button onclick="buyItem('Strawberry', 4.50)">Buy Now</button>
+            </div>
+
+            <div class="card">
+                <img src="Pic/Grapes.jpg" alt="Grapes">
+                <h3>Grapes</h3>
+                <h4>$3.80 / kg</h4>
+                <button onclick="buyItem('Grapes', 3.80)">Buy Now</button>
+            </div>
+
+            <div class="card">
+                <img src="Pic/Mango.jpg" alt="Mango">
+                <h3>Mango</h3>
+                <h4>$2.90 / kg</h4>
+                <button onclick="buyItem('Mango', 2.90)">Buy Now</button>
+            </div>
+
+            <div class="card">
+                <img src="Pic/Watermelon.jpg" alt="Watermelon">
+                <h3>Watermelon</h3>
+                <h4>$1.20 / kg</h4>
+                <button onclick="buyItem('Watermelon', 1.20)">Buy Now</button>
+            </div>
+
+            <div class="card">
+                <img src="Pic/Papaya.jpg" alt="Papaya">
+                <h3>Papaya</h3>
+                <h4>$1.80 each</h4>
+                <button onclick="buyItem('Papaya', 1.80)">Buy Now</button>
+            </div>
+
+            <div class="card">
+                <img src="Pic/Kiwi.jpg" alt="Kiwi">
+                <h3>Kiwi</h3>
+                <h4>$4.20 / kg</h4>
+                <button onclick="buyItem('Kiwi', 4.20)">Buy Now</button>
+            </div>
+
+            <div class="card">
+                <img src="Pic/Pear.jpg" alt="Pear">
+                <h3>Pear</h3>
+                <h4>$2.70 / kg</h4>
+                <button onclick="buyItem('Pear', 2.70)">Buy Now</button>
+            </div>
+
+            <div class="card">
+                <img src="Pic/Dragon Fruit.jpg" alt="Dragon Fruit">
+                <h3>Dragon Fruit</h3>
+                <h4>$3.60 / kg</h4>
+                <button onclick="buyItem('Dragon Fruit', 3.60)">Buy Now</button>
+            </div>
+
+        </div>
+
+    </section>
+
+  
+    <footer>
+        <h3>Fresh Market</h3>
+        <p>Email: freshmarket@gmail.com</p>
+        <p>Phone: +855 12 345 678</p>
+        <p>&copy; 2026 Fresh Market. All Rights Reserved.</p>
+    </footer>
+
+</body>
+</html>

@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact Us | Fresh Market</title>
+    <link rel="icon" href="/Pic/pka.png">
+    <link rel="stylesheet" href="style.css">
+</head>
+<script>
+
+let cart = JSON.parse(localStorage.getItem("cart")) || [];
+
+
+// ===============================
+// ADD ITEM TO CART
+// ===============================
+
+function buyItem(name, price) {
+
+    let existingItem = cart.find(item => item.name === name);
+
+    if (existingItem) {
+
+        existingItem.quantity++;
+
+    } else {
+
+        cart.push({
+            name: name,
+            price: price,
+            quantity: 1
+        });
+
+    }
+
+    saveCart();
+
+    alert(name + " added to cart! 🛒");
+}
+
+
+// ===============================
+// SAVE CART
+// ===============================
+
+function saveCart() {
+
+    localStorage.setItem("cart", JSON.stringify(cart));
+
+    updateCartCount();
+}
+
+
+
+
+function updateCartCount() {
+
+    let count = cart.reduce(
+        (total, item) => total + item.quantity,
+        0
+    );
+
+    let cartCount = document.getElementById("cart-count");
+
+    if (cartCount) {
+        cartCount.textContent = count;
+    }
+}
+
+
+updateCartCount();
+
+</script>
+<body>
+
+    <header>
+        <div class="logo">📞 Ninoy Fresh Market</div>
+
+        <nav>
+    <a href="index.html">Home</a>
+    <a href="vegetables.html">Vegetables</a>
+    <a href="fruits.html">Fruits</a>
+    <a href="meat.html">Meat</a>
+    <a href="contact.html">Contact Us</a>
+    <a href="index-kh.html">KH</a>
+
+    <a href="cart.html" class="cart-link">
+         Cart <span id="cart-count">0</span>
+    </a>
+</nav>
+        
+    </header>
+
+    
+    <section class="contact-title">
+    <h1>Contact Us</h1>
+    <p>We'd love to hear from you!</p>
+</section>
+   
+
+<section class="contact-container">
+
+    
+    <div class="contact-profile">
+
+        <div class="profile-logo">
+            <img src="/Pic/pka.png" alt="Ninoy Fresh Market Logo">
+            <span>Ninoy Fresh Market</span>
+        </div>
+
+     
+        <img
+            src="/Pic/profile.jpg"
+            alt="Profile Photo"
+            class="profile-photo"
+        >
+
+        <div class="profile-info">
+
+            <h2>Phoeun Sytha</h2>
+
+            <p class="project-name">
+                Project: Final Project
+            </p>
+
+            <p>
+                <strong>Group:</strong> SX8
+            </p>
+
+            <p>
+                <strong>Teacher:</strong> Ry Visan
+            </p>
+
+            <p>
+                <strong>Subject:</strong> Web Development I
+            </p>
+
+        </div>
+
+       
+        <div class="social-btn-group">
+                    <a href="https://www.facebook.com/share/1D2C16coTZ/?mibextid=wwXIfr" target="_blank" rel="noopener noreferrer" class="social-btn facebook">
+                        <svg viewBox="0 0 24 24"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg>
+                        Facebook
+                    </a>
+                    <a href="https://www.tiktok.com/@yourjame._?_r=1&_t=ZS-990uCNKsXr8" target="_blank" rel="noopener noreferrer" class="social-btn tiktok">
+                        <svg viewBox="0 0 24 24"><path d="M12.525.02c1.31-.02 2.61-.01 3.91-.02.08 1.53.63 3.05 1.62 4.2 1.22 1.39 3.01 2.21 4.86 2.4v3.8c-1.63-.12-3.23-.74-4.52-1.78-.17-.15-.34-.31-.5-.47v5.27c.01 1.45-.32 2.91-1 4.19-.97 1.81-2.73 3.25-4.75 3.83-2.23.64-4.7.27-6.65-.98-2.42-1.52-3.79-4.44-3.41-7.29.33-2.43 1.81-4.68 4.07-5.69 1.56-.7 3.32-.82 4.95-.36v3.91c-.84-.33-1.79-.34-2.61.05-.88.4-1.56 1.19-1.8 2.12-.34 1.33.25 2.82 1.43 3.44.88.47 1.92.52 2.84.15.9-.35 1.59-1.15 1.81-2.1.11-.53.13-1.08.13-1.62V0h.42z"/></svg>
+                        TikTok
+                    </a>
+                    <a href="https://t.me/sitdbje" target="_blank" rel="noopener noreferrer" class="social-btn telegram">
+                        <svg viewBox="0 0 24 24"><path d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 11.944 0zm5.81 8.358l-1.926 9.074c-.146.647-.53 1.072-1.074.77l-2.936-2.16-1.417 1.36c-.156.156-.288.288-.592.288l.211-3.003 5.464-4.936c.238-.21-.052-.328-.37-.116l-6.753 4.25-2.912-.91c-.633-.198-.646-.633.132-.937l11.373-4.385c.527-.198.988.116.794.705z"/></svg>
+                        Telegram
+                    </a>
+                    <a href="https://www.instagram.com/urpotlot?igsh=Y3EyYXNrcGc0dWoz&utm_source=qr" target="_blank" rel="noopener noreferrer" class="social-btn instagram">
+                        <svg viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.051.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 1 0 0 12.324 6.162 6.162 0 0 0 0-12.324zM12 16a4 4 0 1 1 0-8 4 4 0 0 1 0 8zm6.406-11.845a1.44 1.44 0 1 0 0 2.881 1.44 1.44 0 0 0 0-2.881z"/></svg>
+                        Instagram
+                    </a>
+                </div>
+
+    </div>
+
+
+    <div class="contact-form-card">
+
+        <h1>Send our Message  Here</h1>
+
+        <p class="form-description">
+            Fill out the form below and we will get back to you soon.
+        </p>
+
+        <form>
+
+           
+            <div class="form-row">
+
+                <div class="form-group">
+
+                    <label>Your Name</label>
+
+                    <input
+                        type="text"
+                        placeholder="Enter your name"
+                        required
+                    >
+
+                </div>
+
+
+                <div class="form-group">
+
+                    <label>Email</label>
+
+                    <input
+                        type="email"
+                        placeholder="Enter your email"
+                        required
+                    >
+
+                </div>
+
+            </div>
+
+
+            
+            <div class="form-group">
+
+                <label>Subject</label>
+
+                <input
+                    type="text"
+                    placeholder="What is this about?"
+                    required
+                >
+
+            </div>
+
+
+          
+            <div class="form-group">
+
+                <label>Message</label>
+
+                <textarea
+                    rows="6"
+                    placeholder="Write your message here..."
+                    required
+                ></textarea>
+
+            </div>
+
+
+            
+            <button type="submit" class="send-btn">
+                Send Message
+            </button>
+
+        </form>
+
+    </div>
+
+</section>
+<footer class="footer">
+    
+
+    <div class="footer-main">
+
+       
+        <div class="footer-brand">
+
+
+           
+            </div>
+
+        </div>
+
+
+
+        <div class="footer-col">
+
+            <h4>CONTACT US</h4>
+
+            <div class="footer-contact-item">
+
+             <div class="contact-info">
+            
+
+            <p><strong>📍 Address:</strong><br>
+            Street 271, Phnom Penh, Cambodia</p>
+
+            <p><strong>📞 Phone:</strong><br>
+            +855 977 970 350</p>
+
+            <p><strong>📧 Email:</strong><br>
+            ninoyfreshmarket@gmail.com</p>
+
+            <p><strong>🕒 Opening Hours:</strong><br>
+            Monday - Sunday<br>
+            8:00 AM - 9:00 PM</p>
+        </div>
+
+        </div>
+
+    </div>
+
+
+
+    <div class="footer-bottom">
+
+        <p>
+            © 2026 Ninoy Fresh Market.
+            All Rights Reserved.
+        </p>
+
+    </div>
+
+</footer>
+
+</body>
+</html>

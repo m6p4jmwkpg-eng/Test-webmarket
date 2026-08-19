@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ninoy Fresh Market</title>
+    <link rel="icon" href="/Pic/pka.png">
+    <link rel="stylesheet" href="style.css">
+</head>
+ <script>
+
+let cart = JSON.parse(localStorage.getItem("cart")) || [];
+
+
+// ===============================
+// ADD ITEM TO CART
+// ===============================
+
+function buyItem(name, price) {
+
+    let existingItem = cart.find(item => item.name === name);
+
+    if (existingItem) {
+
+        existingItem.quantity++;
+
+    } else {
+
+        cart.push({
+            name: name,
+            price: price,
+            quantity: 1
+        });
+
+    }
+
+    saveCart();
+
+    alert(name + " added to cart! 🛒");
+}
+
+
+// ===============================
+// SAVE CART
+// ===============================
+
+function saveCart() {
+
+    localStorage.setItem("cart", JSON.stringify(cart));
+
+    updateCartCount();
+}
+
+
+// ===============================
+// CART COUNT
+// ===============================
+
+function updateCartCount() {
+
+    let count = cart.reduce(
+        (total, item) => total + item.quantity,
+        0
+    );
+
+    let cartCount = document.getElementById("cart-count");
+
+    if (cartCount) {
+        cartCount.textContent = count;
+    }
+}
+
+
+// Run when page loads
+updateCartCount();
+
+</script>
+<body>
+
+    <header>
+        <div class="logo"> Ninoy Fresh Market</div>
+           
+
+       <nav>
+    <a href="index.html">Home</a>
+    <a href="vegetables.html">Vegetables</a>
+    <a href="fruits.html">Fruits</a>
+    <a href="meat.html">Meat</a>
+    <a href="contact.html">Contact Us</a>
+    <a href="index-kh.html">KH</a>
+
+    <a href="cart.html" class="cart-link">
+         Cart <span id="cart-count">0</span>
+    </a>
+</nav>
+    </header>
+
+    <section class="hero">
+        <div class="hero-text">
+            <h1>Fresh Vegetables Everyday</h1>
+            <p>Healthy food delivered fresh to your home.</p>
+            <a href="vegetables.html" class="btn">Shop Now</a>
+        </div>
+    </section>
+
+    <section class="category">
+        <h2>Shop by Category</h2>
+
+        <div class="cards">
+
+            <div class="card">
+                <img src="Pic/vegatable.jpg" alt="Vegetables">
+                <h3>Vegetables</h3>
+                <p>Fresh organic vegetables.</p>
+                <a href="vegetables.html">View</a>
+            </div>
+
+            <div class="card">
+                <img src="Pic/fruits.jpg" alt="Fruits">
+                <h3>Fruits</h3>
+                <p>Sweet and juicy fruits.</p>
+                <a href="fruits.html">View</a>
+            </div>
+
+            <div class="card">
+                <img src="Pic/meats.jpg" alt="Meats">
+                <h3>Meats</h3>
+                <p>Meats and dairy products.</p>
+                <a href="meat.html">View</a>
+            </div>
+
+        </div>
+    </section>
+
+  
+    <section class="products">
+
+        <h2>Featured Products</h2>
+
+        <div class="cards">
+
+             <div class="card">
+                <img src="Pic/Beef Steak.jpg" alt="Beef Steak">
+                <h3>Beef Steak</h3>
+                <h4>$18.00 / kg</h4>
+                <button onclick="buyItem('Beef Steak', 18.00)">ទិញ</button>
+            </div>
+
+            <div class="card">
+                <img src="Pic/strawberry.jpg" alt="Strawberry">
+                <h3>Strawberry</h3>
+                <h4>$4.50 / box</h4>
+                <button onclick="buyItem('Strawberry', 4.50)">ទិញ</button>
+            </div>
+
+            <div class="card">
+                <img src="Pic/Turkey.jpg" alt="Turkish">
+                <h3>Turkey</h3>
+                <h4>$10.20 / kg</h4>
+                <button onclick="buyItem('Turkey', 10.20)">ទិញ</button>
+            </div>
+        </div>
+
+    </section>
+
+  
+    <footer>
+        <h3>Ninoy Fresh Market</h3>
+        <p>Email: freshmarket@gmail.com</p>
+        <p>Phone: +855 977 970 350</p>
+        <p>© 2026 Ninoy Fresh Market. All Rights Reserved.</p>
+    </footer>
+
+</body>
+</html>
